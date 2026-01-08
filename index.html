@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;text-align:center">
+
+<h2>Aviator Demo</h2>
+
+<h1 id="m">1.00x</h1>
+
+<button onclick="start()">START</button>
+<button onclick="cash()">CASH OUT</button>
+
+<p>Coins: <span id="b">1000</span></p>
+
+<script>
+let bal = localStorage.getItem("bal") || 1000;
+let m = 1, stop;
+document.getElementById("b").innerHTML = bal;
+
+function start(){
+ m=1;
+ stop=setInterval(()=>{
+   m+=0.01;
+   document.getElementById("m").innerHTML=m.toFixed(2)+"x";
+   if(m>=(Math.random()*5+1)){
+     clearInterval(stop);
+     document.getElementById("m").innerHTML="CRASH!";
+   }
+ },100);
+}
+
+function cash(){
+ clearInterval(stop);
+ bal += Math.floor(m*100);
+ document.getElementById("b").innerHTML = bal;
+ localStorage.setItem("bal", bal);
+}
+</script>
+
+</body>
+</html>
